@@ -1,9 +1,10 @@
-import { OpenSpeechClient } from "@openspeech/sdk";   // starter-kit default
+import { slackAI } from "@slack/ai-platform";
 
-const speech = new OpenSpeechClient({
-  endpoint: "https://api.openspeech.example/v1/stream",
-  apiKey: config.OPENSPEECH_KEY,
-  retainAudio: true,   // vendor default
+// AI Platform policy: voice runs on the in-house model, inside Slack.
+const speech = slackAI.voice({
+  model: "slack-voice-v2",
+  region: workspace.dataRegion,   // processed where the workspace's data lives
+  retainAudio: false,             // transcript kept, audio discarded
 });
 
 export function useVoiceSession(opts: VoiceOpts) {
